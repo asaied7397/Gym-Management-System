@@ -76,6 +76,7 @@ public class PlansController : Controller
     }
 
     [HttpPost]
+    [ValidateAntiForgeryToken]
     public async Task<IActionResult> Edit([FromRoute] int id, UpdatePlanViewModel updatedPlan, CancellationToken ct = default)
     {
         if (!ModelState.IsValid)
