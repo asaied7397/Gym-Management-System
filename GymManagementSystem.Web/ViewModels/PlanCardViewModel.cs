@@ -1,4 +1,4 @@
-namespace GymManagementSystem.Web.ViewModels.Plans;
+namespace GymManagementSystem.Web.ViewModels;
 
 public class PlanCardViewModel
 {

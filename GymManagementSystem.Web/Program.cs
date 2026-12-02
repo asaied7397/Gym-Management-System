@@ -1,10 +1,14 @@
 using GymManagementSystem.Data.Context;
 using Microsoft.EntityFrameworkCore;
+using GymManagementSystem.Web.Repositories.Classes;
+using GymManagementSystem.Web.Repositories.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Register MVC services
 builder.Services.AddControllersWithViews();
+builder.Services.AddScoped<IPlanRepository, PlanRepository>();
+builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
 // Register Entity Framework Core DbContext
 var connectionString =
