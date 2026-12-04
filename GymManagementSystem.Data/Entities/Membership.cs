@@ -18,7 +18,9 @@ public class Membership : BaseEntity
 
     [NotMapped]
     public string Status =>
-        EndDate > DateTime.Now ? "Active" : "Expired";
+    StartDate > DateTime.Now ? "Upcoming" :
+    EndDate <= DateTime.Now ? "Expired" :
+    "Active";
 
     [NotMapped]
     public bool IsActive =>

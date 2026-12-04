@@ -63,22 +63,6 @@ namespace GymManagementSystem.Data.Migrations
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "GymManagementSystem.Data.Entities.GymUser.Address#Address", b1 =>
-                        {
-                            b1.IsRequired();
-
-                            b1.Property<int>("BuildingNumber")
-                                .HasColumnType("int");
-
-                            b1.Property<string>("City")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
-
-                            b1.Property<string>("Street")
-                                .IsRequired()
-                                .HasColumnType("nvarchar(max)");
-                        });
-
                     b.HasKey("Id");
 
                     b.HasIndex("Email")
@@ -216,6 +200,22 @@ namespace GymManagementSystem.Data.Migrations
                     b.Property<string>("Photo")
                         .HasColumnType("nvarchar(max)");
 
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "GymManagementSystem.Data.Entities.Member.Address#Address", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<int>("BuildingNumber")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+                        });
+
                     b.ToTable("Members", null, t =>
                         {
                             t.HasCheckConstraint("CK_Members_Email", "[Email] LIKE '_%@_%._%'");
@@ -233,6 +233,22 @@ namespace GymManagementSystem.Data.Migrations
 
                     b.Property<int>("Specialties")
                         .HasColumnType("int");
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "GymManagementSystem.Data.Entities.Trainer.Address#Address", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<int>("BuildingNumber")
+                                .HasColumnType("int");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("nvarchar(max)");
+                        });
 
                     b.ToTable("Trainers", null, t =>
                         {

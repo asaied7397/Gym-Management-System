@@ -1,0 +1,45 @@
+@if (TempData["SuccessMessage"] is string successMessage)
+{
+    <div class="notification notification-success" role="status">
+
+        <i class="bi bi-check-circle-fill"></i>
+
+        <div class="notification-content">
+            <strong>Success</strong>
+            <span>@successMessage</span>
+        </div>
+
+        <button type="button"
+                class="notification-close"
+                aria-label="Close notification"
+                onclick="this.parentElement.remove()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+}
+
+@if (TempData["ErrorMessage"] is string errorMessage)
+{
+    <div class="notification notification-error" role="alert">
+
+        <i class="bi bi-exclamation-circle-fill"></i>
+
+        <div class="notification-content">
+            <strong>Error</strong>
+            <span>@errorMessage</span>
+        </div>
+
+        <button type="button"
+                class="notification-close"
+                aria-label="Close notification"
+                onclick="this.parentElement.remove()">
+
+            <i class="bi bi-x-lg"></i>
+
+        </button>
+
+    </div>
+}

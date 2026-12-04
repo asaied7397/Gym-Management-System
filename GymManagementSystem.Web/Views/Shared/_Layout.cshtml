@@ -84,7 +84,8 @@
                         People
                     </div>
 
-                    <a class="nav-link-r" href="#">
+                    <a class="nav-link-r" asp-controller="Members"
+                       asp-action="Index">
 
                         <i class="bi bi-people"></i>
                         Members
@@ -199,6 +200,8 @@
 
             <!-- Page content -->
             <main class="content">
+
+                <partial name="_Notifications" />
 
                 @RenderBody()
 

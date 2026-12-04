@@ -24,6 +24,20 @@ public class MemberConfiguration : IEntityTypeConfiguration<Member>
             );
         });
 
+        builder.ComplexProperty(m => m.Address, address =>
+{
+    address.IsRequired();
+
+    address.Property(a => a.BuildingNumber)
+        .IsRequired();
+
+    address.Property(a => a.City)
+        .IsRequired();
+
+    address.Property(a => a.Street)
+        .IsRequired();
+});
+
         builder.Property(m => m.CreatedAt)
             .HasColumnName("JoinDate")
             .HasDefaultValueSql("GETDATE()");

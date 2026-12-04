@@ -1,4 +1,3 @@
-using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Data.Entities;
 
 namespace GymManagementSystem.Web.Repositories.Interfaces

@@ -15,5 +15,5 @@ public abstract class GymUser : BaseEntity
 
     public Gender Gender { get; set; }
 
-    public Address Address { get; set; } = new();
+    // public Address Address { get; set; } = new();
 }

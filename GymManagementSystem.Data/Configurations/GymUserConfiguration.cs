@@ -26,18 +26,18 @@ public class GymUserConfiguration : IEntityTypeConfiguration<GymUser>
             .IsRequired()
             .HasColumnType("varchar(11)");
 
-        builder.ComplexProperty(u => u.Address, address =>
-        {
-            address.IsRequired();
+        // builder.ComplexProperty(u => u.Address, address =>
+        // {
+        //     address.IsRequired();
 
-            address.Property(a => a.BuildingNumber)
-                .IsRequired();
+        //     address.Property(a => a.BuildingNumber)
+        //         .IsRequired();
 
-            address.Property(a => a.City)
-                .IsRequired();
+        //     address.Property(a => a.City)
+        //         .IsRequired();
 
-            address.Property(a => a.Street)
-                .IsRequired();
-        });
+        //     address.Property(a => a.Street)
+        //         .IsRequired();
+        // });
     }
 }

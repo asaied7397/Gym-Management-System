@@ -2,6 +2,7 @@ using GymManagementSystem.Data.Context;
 using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Web.Repositories.Classes;
 using GymManagementSystem.Web.Repositories.Interfaces;
+using GymManagementSystem.Web.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -9,6 +10,14 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 builder.Services.AddScoped<IPlanRepository, PlanRepository>();
 builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+builder.Services.AddScoped<IPlanService, PlanService>();
+builder.Services.AddScoped<IMemberRepository, MemberRepository>();
+builder.Services.AddScoped<IMemberService, MemberService>();
+
+builder.Services.AddAutoMapper(config =>
+{
+    config.AddProfile<GymManagementSystem.Web.Profiles.MappingProfile>();
+});
 
 // Register Entity Framework Core DbContext
 var connectionString =

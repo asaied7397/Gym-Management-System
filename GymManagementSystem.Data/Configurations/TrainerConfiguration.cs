@@ -23,6 +23,20 @@ public class TrainerConfiguration : IEntityTypeConfiguration<Trainer>
             );
         });
 
+        builder.ComplexProperty(t => t.Address, address =>
+{
+    address.IsRequired();
+
+    address.Property(a => a.BuildingNumber)
+        .IsRequired();
+
+    address.Property(a => a.City)
+        .IsRequired();
+
+    address.Property(a => a.Street)
+        .IsRequired();
+});
+
         builder.Property(t => t.CreatedAt)
             .HasDefaultValueSql("GETDATE()");
 
