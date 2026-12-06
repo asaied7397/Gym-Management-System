@@ -56,4 +56,61 @@ public class MembersController : Controller
         TempData["SuccessMessage"] = "Member created successfully.";
         return RedirectToAction(nameof(Index));
     }
+
+    [HttpGet]
+    public async Task<IActionResult> Edit(int id, CancellationToken ct = default)
+    {
+        var member = await _memberService.GetMemberToUpdateAsync(id, ct);
+        if (member == null)
+        {
+            TempData["ErrorMessage"] = "Member not found.";
+            return RedirectToAction(nameof(Index));
+        }
+        return View(member);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Edit([FromRoute] int id, UpdateMemberViewModel updatedMember, CancellationToken ct = default)
+    {
+        if (!ModelState.IsValid)
+        {
+            return View(updatedMember);
+        }
+
+        var updateResult = await _memberService.UpdateMemberAsync(id, updatedMember, ct);
+        if (!updateResult)
+        {
+            ModelState.AddModelError(string.Empty, "Failed to update member. Please check the details and try again.");
+            return View(updatedMember);
+        }
+        TempData["SuccessMessage"] = "Member updated successfully.";
+        return RedirectToAction(nameof(Index));
+    }
+
+    [HttpGet]
+    public async Task<IActionResult> Delete(int id, CancellationToken ct = default)
+    {
+        var member = await _memberService.GetMemberWithMembershipsAsync(id, ct);
+        if (member == null)
+        {
+            TempData["ErrorMessage"] = "Failed to delete member.";
+            return RedirectToAction(nameof(Index));
+        }
+        return View(member);
+    }
+
+    [HttpPost, ActionName("Delete")]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> DeleteConfirmed(int id, CancellationToken ct = default)
+    {
+        var deleteResult = await _memberService.DeleteMemberAsync(id, ct);
+        if (!deleteResult)
+        {
+            TempData["ErrorMessage"] = "Failed to delete member. The member may have active memberships or does not exist.";
+            return RedirectToAction(nameof(Index));
+        }
+        TempData["SuccessMessage"] = "Member deleted successfully.";
+        return RedirectToAction(nameof(Index));
+    }
 }

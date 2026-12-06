@@ -3,6 +3,7 @@ using GymManagementSystem.Data.Entities;
 using Microsoft.EntityFrameworkCore;
 using GymManagementSystem.Web.Repositories.Interfaces;
 using System.Linq.Expressions;
+using GymManagementSystem.Web.ViewModels;
 
 namespace GymManagementSystem.Web.Repositories.Classes
 {
@@ -52,6 +53,22 @@ namespace GymManagementSystem.Web.Repositories.Classes
         public async Task<bool> AnyAsync(Expression<Func<Member, bool>> predicate, CancellationToken ct = default)
         {
             return await _context.Members.AnyAsync(predicate, ct);
+        }
+
+        public async Task<Member?> GetFirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        {
+            return await (tracking ? _context.Members.FirstOrDefaultAsync(predicate, ct) : _context.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
+        }
+
+        public async Task<bool> UpdateMemberAsync(CancellationToken ct = default)
+        {
+            return await _context.SaveChangesAsync(ct) > 0;
+        }
+
+        public async Task<bool> DeleteMemberAsync(Member member, CancellationToken ct = default)
+        {
+            _context.Members.Remove(member);
+            return await _context.SaveChangesAsync(ct) > 0;
         }
     }
 }
