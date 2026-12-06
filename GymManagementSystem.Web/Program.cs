@@ -4,6 +4,7 @@ using GymManagementSystem.Web.Repositories.Classes;
 using GymManagementSystem.Web.Repositories.Interfaces;
 using GymManagementSystem.Web.Services.Interfaces;
 using GymManagementSystem.Web.Repositories;
+using GymManagementSystem;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -33,6 +34,7 @@ builder.Services.AddDbContext<GymDbContext>(options =>
     options.UseSqlServer(connectionString));
 
 var app = builder.Build();
+await app.MigrateAndSeedDataAsync();
 
 // Configure HTTP request pipeline
 if (!app.Environment.IsDevelopment())
