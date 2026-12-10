@@ -19,7 +19,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
 
         public async Task<IEnumerable<PlanCardViewModel>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            var plans = await _planRepo.GetAllPlansAsync(ct);
+            var plans = await _planRepo.GetAllPlansAsync(ct: ct);
             var plansViewModels = _mapper.Map<List<PlanCardViewModel>>(plans);
             var now = DateTime.Now;
 

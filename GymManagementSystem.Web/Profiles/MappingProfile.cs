@@ -24,6 +24,8 @@ public class MappingProfile : Profile
         MapUpdateTrainerViewModelToTrainer();
         MapTrainerToDeleteTrainerViewModel();
         MapMembershipToMembershipsViewModel();
+        MapMemberToMemberSelectListViewModel();
+        MapPlanToPlanSelectListViewModel();
     }
 
     private void MapMemberToMemberCard()
@@ -245,6 +247,18 @@ public class MappingProfile : Profile
             .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
             .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
             .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()));
+    }
+
+    private void MapMemberToMemberSelectListViewModel()
+    {
+        CreateMap<Member, MemberSelectListViewModel>()
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
+    }
+
+    private void MapPlanToPlanSelectListViewModel()
+    {
+        CreateMap<Plan, PlanSelectListViewModel>()
+            .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
     }
 
 
