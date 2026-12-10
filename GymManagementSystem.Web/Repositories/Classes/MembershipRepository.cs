@@ -6,17 +6,22 @@ using GymManagementSystem.Web.Repositories.Interfaces;
 
 namespace GymManagementSystem.Web.Repositories.Classes
 {
-    public class MembershipRepository : IMembershipRepository
+    public class MembershipRepository : GenericRepository<Membership>, IMembershipRepository
     {
         private readonly GymDbContext _context;
-        public MembershipRepository(GymDbContext context)
+        public MembershipRepository(GymDbContext context) : base(context)
         {
             _context = context;
         }
 
-        public async Task<bool> AnyActiveMembershipAsync(Expression<Func<Membership, bool>> predicate, CancellationToken ct = default)
+        public async Task<IEnumerable<Membership>> GetAllMembershipsWithMemberAndPlanAsync(Expression<Func<Membership, bool>> predicate = null, CancellationToken ct = default)
         {
-            return await _context.Memberships.AnyAsync(predicate, ct);
+            var query = _context.Memberships.AsNoTracking().Include(m => m.Member).Include(m => m.Plan).AsQueryable();
+            if (predicate != null)
+            {
+                query = query.Where(predicate);
+            }
+            return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
         }
     }
 }

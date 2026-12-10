@@ -5,6 +5,7 @@ using GymManagementSystem.Web.Repositories.Interfaces;
 using GymManagementSystem.Web.Services.Interfaces;
 using GymManagementSystem.Web.Repositories;
 using GymManagementSystem;
+using GymManagementSystem.Web.Services.Classes;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,8 +19,8 @@ builder.Services.AddScoped<IMemberService, MemberService>();
 builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 builder.Services.AddScoped<ITrainerService, TrainerService>();
 builder.Services.AddScoped<ISessionRepository, SessionRepository>();
-builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>)
-);
+builder.Services.AddScoped(typeof(IGenericRepository<>), typeof(GenericRepository<>));
+builder.Services.AddScoped<IMembershipService, MembershipService>();
 
 builder.Services.AddAutoMapper(config =>
 {

@@ -23,6 +23,7 @@ public class MappingProfile : Profile
         MapTrainerToUpdateTrainerViewModel();
         MapUpdateTrainerViewModelToTrainer();
         MapTrainerToDeleteTrainerViewModel();
+        MapMembershipToMembershipsViewModel();
     }
 
     private void MapMemberToMemberCard()
@@ -237,4 +238,14 @@ public class MappingProfile : Profile
                 opt => opt.Ignore()
             );
     }
+
+    private void MapMembershipToMembershipsViewModel()
+    {
+        CreateMap<Membership, MembershipsViewModel>()
+            .ForMember(dest => dest.MemberName, opt => opt.MapFrom(src => src.Member.Name))
+            .ForMember(dest => dest.PlanName, opt => opt.MapFrom(src => src.Plan.Name))
+            .ForMember(dest => dest.Status, opt => opt.MapFrom(src => src.Status.ToString()));
+    }
+
+
 }

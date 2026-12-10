@@ -25,12 +25,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
 
             foreach (var plan in plansViewModels)
             {
-                plan.IsLocked =
-                    await _membershipRepo.AnyActiveMembershipAsync(
-                        m => m.PlanId == plan.Id &&
-                             m.EndDate > now,
-                        ct
-                    );
+                plan.IsLocked = await _membershipRepo.AnyAsync(m => m.PlanId == plan.Id && m.EndDate > now, ct) > 0;
             }
 
             return plansViewModels;
@@ -45,7 +40,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
                 return null;
             }
 
-            var hasActiveMembership = await _membershipRepo.AnyActiveMembershipAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+            var hasActiveMembership = await _membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct) > 0;
 
             if (hasActiveMembership)
             {
@@ -64,7 +59,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
                 return false;
             }
 
-            var hasActiveMembership = await _membershipRepo.AnyActiveMembershipAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+            var hasActiveMembership = await _membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct) > 0;
 
             if (hasActiveMembership)
             {
@@ -94,7 +89,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
                 return false;
             }
 
-            var hasActiveMembership = await _membershipRepo.AnyActiveMembershipAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
+            var hasActiveMembership = await _membershipRepo.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct) > 0;
 
             if (hasActiveMembership && plan.IsActive)
             {
