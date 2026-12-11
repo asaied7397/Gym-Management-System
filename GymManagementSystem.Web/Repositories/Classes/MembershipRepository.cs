@@ -23,5 +23,13 @@ namespace GymManagementSystem.Web.Repositories.Classes
             }
             return await query.OrderBy(m => m.StartDate).ToListAsync(ct);
         }
+
+        public async Task<DateTime?> GetLatestMembershipEndDateAsync(int memberId, DateTime? today, CancellationToken ct = default)
+        {
+            return await _context.Memberships
+                .AsNoTracking()
+                .Where(m => m.MemberId == memberId && m.EndDate >= (today ?? DateTime.Now.Date))
+                .MaxAsync(m => (DateTime?)m.EndDate, ct);
+        }
     }
 }

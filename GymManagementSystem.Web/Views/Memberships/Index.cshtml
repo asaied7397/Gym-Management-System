@@ -90,7 +90,7 @@
                             @if (item.Status != "Expired")
                             {
                                 <td class="actions">
-                                    <form asp-action="Cancel" method="post" data-confirm="Cancel @item.MemberName's @item.PlanName membership?">
+                                    <form asp-action="Cancel" asp-route-membershipId="@item.Id" method="post" data-confirm="Cancel @item.MemberName's @item.PlanName membership?">
                                         <input type="hidden" name="memberId" value="@item.MemberId" />
                                         <button type="submit" class="btn-r btn-soft-danger btn-sm-r"><i class="bi bi-x-circle"></i> Cancel</button>
                                     </form>
