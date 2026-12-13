@@ -1,9 +1,11 @@
-using System.Linq.Expressions;
 using GymManagementSystem.Data.Entities;
 
-namespace GymManagementSystem.Web.Repositories.Interfaces;
-
-public interface ISessionRepository
+namespace GymManagementSystem.Web.Repositories.Interfaces
 {
-    Task<bool> AnyAsync(Expression<Func<Session, bool>> predicate, CancellationToken ct = default);
+    public interface ISessionRepository : IGenericRepository<Session>
+    {
+        Task<IEnumerable<Session>> GetAllSessionsWithTrainerAsync(CancellationToken ct = default);
+        Task<Session?> GetSessionWithTrainerAsync(int id, CancellationToken ct = default);
+
+    }
 }

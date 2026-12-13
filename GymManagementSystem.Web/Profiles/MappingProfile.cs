@@ -26,6 +26,12 @@ public class MappingProfile : Profile
         MapMembershipToMembershipsViewModel();
         MapMemberToMemberSelectListViewModel();
         MapPlanToPlanSelectListViewModel();
+        MapSessionToSessionViewModel();
+        MapCreateSessionToSession();
+        MapTrainerToSelectListViewModel();
+        MapSessionToSessionCardViewModel();
+        MapSessionToUpdateSession();
+        MapUpdateSessionToSession();
     }
 
     private void MapMemberToMemberCard()
@@ -259,6 +265,50 @@ public class MappingProfile : Profile
     {
         CreateMap<Plan, PlanSelectListViewModel>()
             .ForMember(dest => dest.Name, opt => opt.MapFrom(src => src.Name));
+    }
+
+    private void MapSessionToSessionViewModel()
+    {
+        CreateMap<Session, SessionCardViewModel>()
+            .ForMember(dest => dest.TrainerName, opt => opt.MapFrom(src => src.Trainer.Name));
+    }
+
+    private void MapTrainerToSelectListViewModel()
+    {
+        CreateMap<Trainer, TrainerSelectListViewModel>();
+    }
+
+    private void MapCreateSessionToSession()
+    {
+        CreateMap<CreateSessionViewModel, Session>()
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.Trainer, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
+    }
+
+    private void MapSessionToSessionCardViewModel()
+    {
+        CreateMap<Session, SessionCardViewModel>()
+            .ForMember(
+                dest => dest.TrainerName,
+                opt => opt.MapFrom(src => src.Trainer.Name)
+            );
+    }
+
+    private void MapSessionToUpdateSession()
+    {
+        CreateMap<Session, UpdateSessionViewModel>();
+    }
+
+    private void MapUpdateSessionToSession()
+    {
+        CreateMap<UpdateSessionViewModel, Session>()
+            .ForMember(d => d.Id, o => o.Ignore())
+            .ForMember(d => d.Capacity, o => o.Ignore())
+            .ForMember(d => d.Trainer, o => o.Ignore())
+            .ForMember(d => d.CreatedAt, o => o.Ignore())
+            .ForMember(d => d.UpdatedAt, o => o.Ignore());
     }
 
 

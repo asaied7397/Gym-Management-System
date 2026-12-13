@@ -116,7 +116,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
             }
 
             var trainerViewModel = _mapper.Map<DeleteTrainerViewModel>(trainer);
-            trainerViewModel.HasSessions = await _sessionRepository.AnyAsync(s => s.TrainerId == id, ct);
+            trainerViewModel.HasSessions = await _sessionRepository.AnyAsync(s => s.TrainerId == id, ct) > 0;
             return trainerViewModel;
         }
 
@@ -128,7 +128,7 @@ namespace GymManagementSystem.Web.Services.Interfaces
                 return false;
             }
 
-            var hasSessions = await _sessionRepository.AnyAsync(s => s.TrainerId == id, ct);
+            var hasSessions = await _sessionRepository.AnyAsync(s => s.TrainerId == id, ct) > 0;
             if (hasSessions)
             {
                 return false;
