@@ -9,12 +9,15 @@ namespace GymManagementSystem.Web.Services.Interfaces
     {
         private readonly IMemberRepository _memberRepository;
         private readonly IMembershipRepository _membershipRepository;
+        private readonly IAttachmentService _attachmentService;
         private readonly IMapper _mapper;
+        private const string ProfilePicturesFolder = "ProfilePictures";
 
-        public MemberService(IMemberRepository memberRepository, IMembershipRepository membershipRepository, IMapper mapper)
+        public MemberService(IMemberRepository memberRepository, IMembershipRepository membershipRepository, IAttachmentService attachmentService, IMapper mapper)
         {
             _memberRepository = memberRepository;
             _membershipRepository = membershipRepository;
+            _attachmentService = attachmentService;
             _mapper = mapper;
         }
 
@@ -51,8 +54,25 @@ namespace GymManagementSystem.Web.Services.Interfaces
             {
                 return false;
             }
+            await using var profilePictureStream = newMember.ProfilePicture?.OpenReadStream();
+            if (profilePictureStream == null)
+            {
+                return false;
+            }
+            var profilePictureUrl = await _attachmentService.UploadFileAsync(profilePictureStream, newMember.ProfilePicture?.FileName ?? string.Empty, ProfilePicturesFolder, ct);
+            if (string.IsNullOrEmpty(profilePictureUrl))
+            {
+                return false;
+            }
+
             var member = _mapper.Map<Member>(newMember);
+            member.Photo = profilePictureUrl;
             var result = await _memberRepository.AddAsync(member, ct);
+            if (result <= 0)
+            {
+                _attachmentService.DeleteFile(profilePictureUrl, ProfilePicturesFolder);
+                return false;
+            }
             return result > 0;
         }
 
@@ -102,7 +122,21 @@ namespace GymManagementSystem.Web.Services.Interfaces
                 return false;
             }
             var result = await _memberRepository.DeleteAsync(member, ct);
+            if (result > 0 && !string.IsNullOrEmpty(member.Photo))
+            {
+                _attachmentService.DeleteFile(member.Photo, ProfilePicturesFolder);
+            }
             return result > 0;
+        }
+
+        public async Task<string?> GetMemberProfilePictureAsync(int id, CancellationToken ct = default)
+        {
+            var memberPhoto = await _memberRepository.GetMemberProfilePictureAsync(id, ct);
+            if (memberPhoto == null)
+            {
+                return null;
+            }
+            return memberPhoto;
         }
     }
 }

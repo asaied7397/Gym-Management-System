@@ -13,6 +13,12 @@ namespace GymManagementSystem.Web.Repositories.Classes
             _context = context;
         }
 
+        public async Task<string?> GetMemberProfilePictureAsync(int id, CancellationToken ct = default)
+        {
+            var memberPhoto = await _context.Members.AsNoTracking().Where(m => m.Id == id).Select(m => m.Photo).FirstOrDefaultAsync(ct);
+            return memberPhoto;
+        }
+
         public async Task<Member?> GetMemberWithMembershipsAsync(int id, CancellationToken ct = default)
         {
             var now = DateTime.Now;
