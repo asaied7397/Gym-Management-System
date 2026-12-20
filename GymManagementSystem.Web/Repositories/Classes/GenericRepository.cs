@@ -51,5 +51,15 @@ namespace GymManagementSystem.Web.Repositories.Classes
             }
             return await _context.SaveChangesAsync(ct);
         }
+
+        public async Task<int> CountAsync(Expression<Func<T, bool>>? predicate = null, CancellationToken ct = default)
+        {
+            IQueryable<T> query = _dbSet;
+            if (predicate is not null)
+            {
+                query = query.Where(predicate);
+            }
+            return await query.CountAsync(ct);
+        }
     }
 }

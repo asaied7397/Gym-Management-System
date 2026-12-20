@@ -27,7 +27,7 @@ namespace GymManagementSystem.Web.Services.Classes
 
         public async Task<IEnumerable<TrainerSelectListViewModel>> GetTrainersForDropDownAsync(CancellationToken ct = default)
         {
-            var trainers = await _trainerRepository.GetAllTrainersAsync(ct);
+            var trainers = await _trainerRepository.GetAllAsync(ct);
             return _mapper.Map<IEnumerable<TrainerSelectListViewModel>>(trainers);
         }
 
@@ -53,8 +53,7 @@ namespace GymManagementSystem.Web.Services.Classes
             }
 
             var trainerExists = await _trainerRepository.AnyAsync(t => t.Id == newSession.TrainerId, ct);
-            // Console.WriteLine($"Trainer exists result: {trainerExists}");
-            if (!trainerExists)
+            if (trainerExists <= 0)
             {
                 return false;
             }
@@ -135,7 +134,7 @@ namespace GymManagementSystem.Web.Services.Classes
 
             var trainerExists = await _trainerRepository.AnyAsync(t => t.Id == updatedSession.TrainerId, ct);
 
-            if (!trainerExists)
+            if (trainerExists <= 0)
             {
                 return false;
             }
